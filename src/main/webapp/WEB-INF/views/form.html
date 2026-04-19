@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<form th:action="@{/products/save}" th:object="${product}" method="post" enctype="multipart/form-data">
+
+  <input type="hidden" th:field="*{id}"/>
+
+  Tên:
+  <input th:field="*{productName}">
+  <div style="color:red" th:errors="*{productName}"></div>
+
+  Hãng:
+  <input th:field="*{brand}">
+  <div style="color:red" th:errors="*{brand}"></div>
+
+  Số lượng:
+  <input th:field="*{stockQuantity}">
+  <div style="color:red" th:errors="*{stockQuantity}"></div>
+
+  Ảnh:
+  <input type="file" name="file">
+
+  <button>Lưu</button>
+</form>
+</body>
+</html>

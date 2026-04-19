@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<form method="get">
+  <input type="text" name="keyword" th:value="${keyword}">
+  <button>Tìm</button>
+</form>
+
+<a href="/products/create">+ Thêm</a>
+
+<table class="table">
+  <tr>
+    <th>Ảnh</th>
+    <th>Tên</th>
+    <th>Hãng</th>
+    <th>Số lượng</th>
+    <th>Action</th>
+  </tr>
+
+  <tr th:if="${#lists.isEmpty(products)}">
+    <td colspan="5">Kho hàng hiện đang trống</td>
+  </tr>
+
+  <tr th:each="p : ${products}">
+    <td>
+      <img th:src="@{'/uploads/' + ${p.image}}" width="80">
+    </td>
+    <td th:text="${p.productName}"></td>
+    <td th:text="${p.brand}"></td>
+    <td th:text="${p.stockQuantity}"></td>
+    <td>
+      <a th:href="@{'/products/edit/' + ${p.id}}">Sửa</a>
+
+      <a th:href="@{'/products/delete/' + ${p.id}}"
+         onclick="return confirm('Bạn chắc chắn xóa?')">
+        Xóa
+      </a>
+    </td>
+  </tr>
+</table>
+</body>
+</html>
